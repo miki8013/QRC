@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b"><meta name="description" content="Create branded QR codes with your logo, custom colors, and instant PNG downloads.">
+<title>QRC Studio | Branded QR Code Maker</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#10131b;--panel:#191e29;--line:#2a3140;--muted:#9ba6b8;--text:#f5f7fb;--accent:#8b7cff;--accent2:#6a5af9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#272344 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{max-width:1120px;margin:auto;padding:28px 24px;display:flex;align-items:center;gap:12px}.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#a69bff,#6555ef);display:grid;place-items:center;font-weight:900;font-size:20px;color:white}.brand{font-weight:750;letter-spacing:-.4px;font-size:18px}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:450;letter-spacing:0}
+main{max-width:1120px;margin:28px auto 70px;padding:0 24px}.intro{margin-bottom:26px}.eyebrow{color:#b5abff;font-size:12px;text-transform:uppercase;letter-spacing:1.6px;font-weight:750}.intro h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1.8px;line-height:1.08;margin:10px 0}.intro p{color:var(--muted);margin:0;max-width:620px}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:20px}.panel{background:linear-gradient(180deg,#1b202c,#171c26);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 55px #0002}.panel h2{font-size:16px;margin:0 0 18px}.field{margin-bottom:18px}label{display:block;font-size:13px;color:#d5dbea;margin-bottom:8px;font-weight:600}input,textarea,select{width:100%;border:1px solid #343d4e;border-radius:10px;background:#111620;color:var(--text);padding:12px 13px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:90px}.hint{color:var(--muted);font-size:12px;margin-top:7px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.colors{display:flex;gap:10px;align-items:center}.colors input[type=color]{width:48px;height:42px;padding:4px;cursor:pointer}.colors span{color:var(--muted);font-size:12px}.themes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.theme{border:1px solid var(--line);border-radius:20px;padding:6px 11px;background:#111620;color:#dbe0ea;font-size:12px;cursor:pointer}.theme:hover{border-color:var(--accent)}.upload{border:1px dashed #465066;border-radius:12px;padding:14px;background:#121722}.upload input{border:0;padding:0;background:transparent;font-size:13px}.check{display:flex;align-items:center;gap:9px;margin-top:10px;color:#c8d0de;font-size:13px}.check input{width:auto}
+.preview{display:flex;flex-direction:column;align-items:center;text-align:center}.preview h2{align-self:flex-start}.qr-stage{width:100%;max-width:330px;min-height:330px;display:grid;place-items:center;background:#fff;border-radius:16px;padding:18px;margin:6px 0 16px;position:relative}.qr-stage #qr{display:grid;place-items:center}.qr-stage canvas,.qr-stage img{max-width:100%;height:auto}.qr-stage .logo-overlay{position:absolute;width:19%;height:19%;object-fit:contain;background:white;border:5px solid white;border-radius:12px;display:none}.empty{color:#657084;font-size:13px}.preview-note{color:var(--muted);font-size:12px;margin:0 0 16px}.actions{display:flex;gap:10px;width:100%;max-width:330px}.btn{border:0;border-radius:10px;padding:12px 16px;font:700 13px inherit;cursor:pointer;flex:1;transition:.15s}.primary{background:linear-gradient(135deg,#9b8fff,#6857f5);color:white}.secondary{background:#252c3a;color:#e8ecf5;border:1px solid #3a4354}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.status{min-height:20px;color:#b5abff;font-size:12px;margin-top:12px}
+footer{max-width:1120px;margin:0 auto;padding:0 24px 30px;color:#788397;font-size:12px}
+@media(max-width:780px){main{margin-top:14px}.layout{grid-template-columns:1fr}.preview{grid-row:1}.qr-stage{min-height:290px;max-width:290px}.panel{padding:20px}}@media(max-width:420px){.two{grid-template-columns:1fr}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="mark">Q</div><div class="brand">QRC Studio<small>Branded QR code maker</small></div></header>
+<main>
+<section class="intro"><div class="eyebrow">Make it yours</div><h1>QR codes with your brand<br>at the center.</h1><p>Create a custom QR code in seconds. Add your logo, choose your colors, then download or share it.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>Customize your QR code</h2>
+<div class="field"><label for="content">Website or content</label><textarea id="content" placeholder="https://example.com"></textarea><div class="hint">Paste a URL, phone number, email address, or any text.</div></div>
+<div class="two">
+<div class="field"><label for="foreground">QR color</label><div class="colors"><input id="foreground" type="color" value="#171923"><span>Foreground</span></div></div>
+<div class="field"><label for="background">Background</label><div class="colors"><input id="background" type="color" value="#ffffff"><span>Background</span></div></div>
+</div>
+<div class="field"><label>Quick color themes</label><div class="themes"><button class="theme" data-f="#171923" data-b="#ffffff">Classic</button><button class="theme" data-f="#263c68" data-b="#eef4ff">Ocean</button><button class="theme" data-f="#164b37" data-b="#effaf2">Forest</button><button class="theme" data-f="#6b245d" data-b="#fff0fa">Berry</button></div></div>
+<div class="field"><label for="logo">Center logo (optional)</label><div class="upload"><input id="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><div class="hint">PNG, JPG, WEBP or SVG. Keep the logo simple for best scan results. Max 5 MB.</div><label class="check"><input id="showLogo" type="checkbox" checked> Show logo in the center</label></div></div>
+<div class="field"><label for="size">Download size</label><select id="size"><option value="512">512 × 512 px</option><option value="800" selected>800 × 800 px</option><option value="1200">1200 × 1200 px</option><option value="1600">1600 × 1600 px</option></select></div>
+</section>
+<section class="panel preview">
+<h2>Live preview</h2>
+<div class="qr-stage" id="stage"><div id="qr"><div class="empty">Your QR code will appear here</div></div><img class="logo-overlay" id="logoOverlay" alt="Center logo"></div>
+<p class="preview-note">Scan with your phone camera to test before sharing.</p>
+<div class="actions"><button class="btn primary" id="download" disabled>Download PNG</button><button class="btn secondary" id="share" disabled>Share</button></div>
+<button class="btn secondary" id="copy" disabled style="width:100%;max-width:330px;margin-top:9px">Copy content</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+</div>
+</main>
+<footer>Your content and uploaded logo are processed in your browser. Nothing is uploaded to a server.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let logoData=null,generated=false,qrInstance=null;
+function message(t){$('status').textContent=t}
+function setReady(v){['download','share','copy'].forEach(id=>$(id).disabled=!v)}
+function makeQR(){
+ const value=$('content').value.trim(); if(!value){$('qr').innerHTML='<div class="empty">Your QR code will appear here</div>';$('logoOverlay').style.display='none';generated=false;setReady(false);return}
+ if(typeof QRCode==='undefined'){message('QR generator could not load. Check your connection and refresh.');return}
+ $('qr').innerHTML='';$('logoOverlay').style.display='none';
+ const fg=$('foreground').value,bg=$('background').value;
+ qrInstance=new QRCode($('qr'),{text:value,width:280,height:280,colorDark:fg,colorLight:bg,correctLevel:QRCode.CorrectLevel.H});
+ generated=true;setReady(true);updateLogo();message('');
+}
+function updateLogo(){const img=$('logoOverlay');if(logoData&&$('showLogo').checked&&generated){img.src=logoData;img.style.display='block'}else img.style.display='none'}
+function canvasOutput(){
+ const size=Number($('size').value),pad=Math.round(size*.055),inner=size-pad*2;
+ const source=$('qr').querySelector('canvas');if(!source)return null;
+ const canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;const ctx=canvas.getContext('2d');
+ ctx.fillStyle=$('background').value;ctx.fillRect(0,0,size,size);ctx.imageSmoothingEnabled=false;ctx.drawImage(source,pad,pad,inner,inner);
+ if(logoData&&$('showLogo').checked){return new Promise(resolve=>{const img=new Image();img.onload=()=>{const box=size*.19,x=(size-box)/2,y=(size-box)/2,r=size*.025;ctx.fillStyle=$('background').value;ctx.beginPath();ctx.roundRect(x-r,y-r,box+2*r,box+2*r,r);ctx.fill();ctx.drawImage(img,x,y,box,box);resolve(canvas)};img.onerror=()=>resolve(canvas);img.src=logoData})}
+ return Promise.resolve(canvas);
+}
+$('content').addEventListener('input',makeQR);$('foreground').addEventListener('input',makeQR);$('background').addEventListener('input',makeQR);
+$('showLogo').addEventListener('change',updateLogo);$('size').addEventListener('change',()=>{});
+$('logo').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024){message('Please choose an image under 5 MB.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{logoData=reader.result;updateLogo();message('Logo added.')};reader.readAsDataURL(file)});
+document.querySelectorAll('.theme').forEach(b=>b.addEventListener('click',()=>{$('foreground').value=b.dataset.f;$('background').value=b.dataset.b;makeQR()}));
+$('download').addEventListener('click',async()=>{const canvas=await canvasOutput();if(!canvas)return;const a=document.createElement('a');a.download='branded-qr-code.png';a.href=canvas.toDataURL('image/png');a.click();message('PNG downloaded.')});
+$('share').addEventListener('click',async()=>{const canvas=await canvasOutput();if(!canvas)return;const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));const file=new File([blob],'branded-qr-code.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'My QR code'});message('Share sheet opened.')}catch(e){if(e.name!=='AbortError')message('Sharing was not available.')}}else{const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='branded-qr-code.png';a.click();message('Image downloaded. Your browser does not support image sharing.')}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('content').value.trim());message('Content copied.')}catch(e){message('Clipboard access is unavailable in this browser.')}});
+</script>
+</body></html>
